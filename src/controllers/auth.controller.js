@@ -9,7 +9,7 @@ const jwt = require("jsonwebtoken");
 const cookieOpts = {
   httpOnly: true,
   secure: true,        // MUST be boolean
-  sameSite: "lax",
+  sameSite: "none",
   path: "/",
 };
 
