@@ -23,7 +23,8 @@ const sequelize = new Sequelize(
   logging: false,
   dialectOptions: process.env.DB_SSL === "true" ? {
    ssl:{ 
-    ca: fs.readFileSync(caPath, "utf8"),
+    ca: process.env.DB_SSL_CA,
+    //ca: fs.readFileSync(caPath, "utf8"),
     rejectUnauthorized: false,
     minVersion: "TLSv1.2",
    }
