@@ -54,16 +54,41 @@ exports.dashboardSummary = async (req, res) => {
     });
 
     /* ---------------- RECENT EXPENSES ---------------- */
+    // const recentExpenses = await Expense.findAll({
+    //   where: { user_id, deleted_at: null },
+    //   order: [["created_at", "DESC"]],
+    //   limit: 5,
+    //   include: {
+    //     model: Category,
+    //     as: "category",
+    //     attributes: ["name"],
+    //   },
+    // });
+
     const recentExpenses = await Expense.findAll({
-      where: { user_id, deleted_at: null },
-      order: [["created_at", "DESC"]],
-      limit: 5,
-      include: {
-        model: Category,
-        as: "category",
-        attributes: ["name"],
-      },
-    });
+  where: {
+    user_id,
+    deleted_at: null,
+    [Op.and]: [
+      Sequelize.where(
+        Sequelize.fn("MONTH", Sequelize.col("expense_date")),
+        month
+      ),
+      Sequelize.where(
+        Sequelize.fn("YEAR", Sequelize.col("expense_date")),
+        year
+      ),
+    ],
+  },
+  order: [["expense_date", "DESC"]],
+  limit: 5,
+  include: {
+    model: Category,
+    as: "category",
+    attributes: ["name"],
+  },
+});
+
 
     /* ---------------- TOP CATEGORIES ---------------- */
     const topCategories = await Expense.findAll({
@@ -97,6 +122,14 @@ exports.dashboardSummary = async (req, res) => {
 
     const budgetAmount = Number(totalBudget?.total_budget || 0);
     const spentAmount = Number(totalSpent?.total_spent || 0);
+    // overall existence (no month filter)
+    const overallExpenseCount = await Expense.count({
+      where: { user_id, deleted_at: null },
+    });
+
+    const overallCategoryCount = await Category.count({
+      where: { user_id, deleted_at: null },
+    });
 
     return res.status(200).json({
       success: true,
@@ -108,6 +141,9 @@ exports.dashboardSummary = async (req, res) => {
         topCategories,
         hasBudget: budgetAmount > 0,
         hasExpenses: spentAmount > 0,
+
+        hasAnyExpense: overallExpenseCount > 0, // lifetime
+        hasAnyCategory: overallCategoryCount > 0
       },
     });
   } catch (err) {
