@@ -1,0 +1,41 @@
+{
+  "development": {
+    "username": "3gTWpU5HDsPaS1U.root",
+    "password": "lqXtAW3ZPErhFBKt",
+    "database": "test",
+    "host": "gateway01.ap-southeast-1.prod.aws.tidbcloud.com",
+    "port": 4000,
+    "dialect": "mysql",
+    "dialectOptions": {
+      "ssl": {
+        "rejectUnauthorized": true
+      }
+    }
+  },
+  "test": {
+    "username": "3gTWpU5HDsPaS1U.root",
+    "password": "lqXtAW3ZPErhFBKt",
+    "database": "test",
+    "host": "gateway01.ap-southeast-1.prod.aws.tidbcloud.com",
+    "port": 4000,
+    "dialect": "mysql",
+    "dialectOptions": {
+      "ssl": {
+        "rejectUnauthorized": true
+      }
+    }
+  },
+  "production": {
+    "username": "3gTWpU5HDsPaS1U.root",
+    "password": "lqXtAW3ZPErhFBKt",
+    "database": "test",
+    "host": "gateway01.ap-southeast-1.prod.aws.tidbcloud.com",
+    "port": 4000,
+    "dialect": "mysql",
+    "dialectOptions": {
+      "ssl": {
+        "rejectUnauthorized": true
+      }
+    }
+  }
+}
