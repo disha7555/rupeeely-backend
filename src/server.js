@@ -18,6 +18,15 @@ app.use("/api/auth", authRoutes);
 //app.get("/api/health", (_, res) => res.json({ ok: true }));
 app.use("/api", apiRoutes);
 
+app.get("/health", async (req, res) => {
+  try {
+    await sequelize.authenticate();
+    res.status(200).json({ status: "ok" });
+  } catch (err) {
+    res.status(500).json({ status: "db error" });
+  }
+});
+
 sequelize
   .authenticate()
   .then(() => {
