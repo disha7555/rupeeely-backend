@@ -8,8 +8,8 @@ const { signAccess, signRefresh, verifyRefresh } = require("../utils/Jwt");
 const jwt = require("jsonwebtoken");
 const cookieOpts = {
   httpOnly: true,
-  secure: true,        // MUST be boolean
-  sameSite: "none",
+  secure: false,        // MUST be boolean
+  sameSite: "lax",
   path: "/",
 };
 
